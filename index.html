@@ -137,12 +137,11 @@
           </div>
           <p class="meta" style="font-style:italic">The AI company that makes business processes autonomous. Working on its cloud infrastructure on GCP and AWS, written as typed code in TypeScript:</p>
           <ul>
-            <li>Moved long‑running Temporal workflows on Kubernetes to versioned workers, so that a running workflow stays on the version it started with. Each worker version has its own vertical autoscaling and disruption budget.</li>
+            <li>Own the Temporal infrastructure, from the Temporal Cloud namespaces to the workers on Kubernetes. Introduced versioned workers, so that a long‑running workflow stays on the version it started with, and gave each version its own vertical autoscaling and disruption budget. Made workflow schedules stay in step with the current version, and built a command‑line tool that rotates the mTLS certificates and tests the new one against the live service before the switch.</li>
             <li>Migrated infrastructure modules from Terraform to Pulumi by importing the live resources into the new state instead of recreating them.</li>
             <li>Extended the self‑hosted LLM serving platform (vLLM on AWS GPU machines): moved it to Pulumi, added authenticated HTTPS endpoints, connected the application services, and set up benchmarks of open‑weight models.</li>
             <li>Turned classes of infrastructure mistakes into compile errors with branded types (Effect), custom lint rules, and typed links between cloud identities and Kubernetes workloads.</li>
             <li>Improved the in‑house Pulumi CI: more robust state locks, drift shown in pull request reviews, and new plans only for the units that a change affects.</li>
-            <li>Built a command‑line tool that rotates mTLS certificates and tests the new certificate against the live service before the switch.</li>
           </ul>
         </div>
         <div class="item">
