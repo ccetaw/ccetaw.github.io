@@ -7,135 +7,88 @@
   <meta name="description" content="Jingyu Wang, Platform & ML Engineer in Zurich. Experience, education, skills, publications, and contact." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg: #0b0d12;
-      --card: #121621;
-      --muted: #97a0b5;
-      --text: #e6e9f2;
-      --acc: #7aa2ff;
-      --chip: #1b2334;
-      --ring: rgba(122,162,255,0.35);
-      --shadow: 0 10px 30px rgba(0,0,0,0.35);
-      --radius: 16px;
+    :root{color-scheme:light;--ink:#111;--soft:#5e5e5e;--now:#1f3dff;--gap:32px}
+    *{box-sizing:border-box;min-width:0}
+    body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+    h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+    a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+    a:hover{color:var(--now)}
+    a:focus-visible{outline:3px solid var(--now);outline-offset:4px}
+    .page{max-width:1168px;margin:auto;padding:clamp(28px,4vw,48px) 24px 40px}
+    header,.row,.skills{display:grid;grid-template-columns:1fr 2fr}
+    header{grid-template-columns:2fr 1fr;align-items:end}
+    h1{font-size:clamp(44px,6.6vw,80px);line-height:1;font-weight:500;letter-spacing:-.03em;margin-left:.1em}
+    .subtitle{font-size:20px;margin-top:12px;padding-right:var(--gap)}
+    .me{display:flex;gap:20px;align-items:end}
+    .me img{width:104px;height:104px;object-fit:cover;display:block}
+    .me nav{display:grid;gap:2px;line-height:1.3}
+    .story{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(28px,4vw,44px)}
+    .story svg{display:block;width:100%}
+    .story strong{display:block;font-weight:500;font-size:clamp(16px,2vw,22px);line-height:1.2;margin:18px 12px 4px 0}
+    .story span{display:block;color:var(--soft);padding-right:12px;line-height:1.35}
+    svg{fill:var(--ink)}
+    .s{fill:var(--now)}
+    section{margin-top:clamp(64px,8vw,104px);border-top:2px solid var(--ink);padding-top:14px}
+    h2{font-size:32px;line-height:1.15;font-weight:500;letter-spacing:-.015em;margin-bottom:36px}
+    .row+.row{margin-top:56px}
+    .side{padding-right:var(--gap)}
+    .logo{display:block;height:48px;width:auto;max-width:120px;object-fit:contain;object-position:left top;margin-bottom:14px}
+    .fig{display:block;width:100%;height:auto;margin-bottom:14px}
+    .when{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.6}
+    .mark{width:12px;height:12px;flex:none}
+    h3{font-size:22px;line-height:1.3;font-weight:500}
+    .lead,.tech{color:var(--soft)}
+    .lead{margin-top:4px}
+    .text ul{list-style:none;margin:14px 0}
+    .text li{position:relative;padding-left:20px;margin:8px 0}
+    .text li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--ink)}
+    .tech{font-size:16px}
+    .go{margin-top:8px}
+    .skills{row-gap:14px}
+    dt{font-weight:500}
+    footer{margin-top:72px;color:var(--soft);font-size:15px}
+    @media(max-width:720px){
+      body{font-size:17px}
+      header,.row,.skills{grid-template-columns:1fr}
+      .me{margin-top:22px}
+      .story span,.story strong{font-size:14px}
+      .side{padding:0;margin-bottom:14px}
+      .row+.row{margin-top:48px}
+      .skills{row-gap:0}dd{margin-bottom:14px}
     }
-    @media (prefers-color-scheme: light){
-      :root{ --bg:#f5f7fb; --card:#ffffff; --muted:#5b6478; --text:#0b0d12; --acc:#315efb; --chip:#eef1f9; --ring:rgba(49,94,251,0.2);} 
-      .avatar{box-shadow: 0 6px 18px rgba(49,94,251,0.18)}
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-    a{color:var(--acc);text-decoration:none}
-    a:hover{text-decoration:underline}
-    .container{max-width:1200px;margin:0 auto;padding:32px 24px}
-    header.hero{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:center;margin-top:16px;margin-bottom:16px}
-    .avatar{width:110px;height:110px;border-radius:50%;background:#d9e1ff url('./res/profile.JPG') center/cover no-repeat;border:3px solid var(--ring);transition:all .3s ease}
-    .avatar:hover{transform:scale(1.05);border-color:var(--acc)}
-    .hero h1{margin:0;font-size:clamp(32px, 4.5vw, 44px);letter-spacing:-0.02em;font-weight:800}
-    .subtitle{margin:8px 0 0;color:var(--muted);font-size:16px;line-height:1.4}
-    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-    .chip{padding:8px 12px;border-radius:999px;background:var(--chip);border:1px solid rgba(255,255,255,0.06);font-size:13px;font-weight:500;transition:all .2s ease}
-    .chip:hover{background:rgba(122,162,255,0.15);border-color:var(--acc)}
-    nav.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-    .link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(255,255,255,0.08);background:var(--card);border-radius:12px;transition:all .2s ease;font-weight:500}
-    .link:hover{background:rgba(122,162,255,0.1);border-color:var(--acc);transform:translateY(-1px)}
-    @media(max-width:640px){
-      header.hero{grid-template-columns:1fr;text-align:center;gap:16px}
-      .avatar{width:90px;height:90px;margin:0 auto}
-    }
-
-    /* Sections */
-    section{margin-top:48px}
-    .section-title{font-size:24px;margin:0 0 20px;font-weight:700;color:var(--text);position:relative}
-    .section-title::after{content:'';position:absolute;bottom:-8px;left:0;width:40px;height:3px;background:var(--acc);border-radius:2px}
-    .grid{display:grid;gap:20px}
-    @media(min-width:640px){
-      .grid.cols-2{grid-template-columns:1fr 1fr}
-    }
-    @media(min-width:900px){
-      .grid.cols-3{grid-template-columns:repeat(3, 1fr)}
-    }
-    @media(max-width:639px){
-      .grid.cols-2, .grid.cols-3{grid-template-columns:1fr}
-    }
-
-    /* Cards */
-    .card{background:var(--card);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:all .3s ease}
-    .card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,0.4)}
-    .thumb{width:100%;aspect-ratio:16/9;border-radius:12px;background:#101522 url('https://placehold.co/800x450/png') center/cover no-repeat;border:1px solid rgba(255,255,255,0.06);margin-bottom:16px}
-    .card h3{margin:0 0 8px;font-size:19px;font-weight:600;line-height:1.3}
-    .meta{font-size:13px;color:var(--muted);margin:0 0 12px;font-weight:500}
-    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-    .tag{font-size:12px;padding:6px 10px;background:var(--chip);border:1px solid rgba(255,255,255,0.08);border-radius:999px;transition:all .2s ease}
-    .tag:hover{background:rgba(122,162,255,0.1);border-color:var(--acc)}
-
-    /* Timeline */
-    .timeline{display:grid;gap:18px}
-    .item{display:grid;gap:8px;padding:20px;border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,0.08);transition:all .3s ease}
-    .item:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,0.25)}
-    .item .header{display:flex;align-items:flex-start;gap:16px;margin-bottom:8px}
-    .item .logo{width:48px;height:48px;border-radius:8px;background:#ffffff center/contain no-repeat;border:1px solid rgba(255,255,255,0.1);flex-shrink:0;padding:6px}
-    .item .where{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;flex:1}
-    .item .where strong{font-size:17px;font-weight:600;line-height:1.3}
-    .item .meta{margin:0;flex-shrink:0}
-    .item ul{margin:8px 0 0 20px;padding:0}
-    .item li{margin:8px 0;line-height:1.5}
-
-    /* Section-specific styles */
-    #skills .grid{gap:16px}
-    #skills .card{padding:18px}
-    #skills .card h3{margin-bottom:12px;color:var(--acc);font-size:17px}
-    #contact .card{text-align:center;padding:24px}
-    #contact .card p{margin:8px 0;font-size:15px}
-    
-    /* Education cards with logos */
-    #education .card{position:relative;padding:24px 20px 20px 20px}
-    #education .card .edu-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:12px}
-    #education .card .uni-logo{width:40px;height:40px;border-radius:6px;background:#ffffff center/contain no-repeat;border:1px solid rgba(255,255,255,0.1);flex-shrink:0;padding:4px}
-    #education .card .edu-content{flex:1}
-    #education .card h3{margin:0 0 6px;font-size:18px;line-height:1.2}
-    
-    /* Publication and Project cards */
-    #publications .card, #projects .card{position:relative;overflow:hidden}
-    #publications .card p:last-of-type, #projects .card p:last-of-type{margin-top:12px;font-size:14px}
-    #publications .card p:last-of-type a, #projects .card p:last-of-type a{font-weight:500}
-
-    /* Footer */
-    footer{margin:56px 0 20px;padding:24px 0;border-top:1px solid rgba(255,255,255,0.08);text-align:center}
-    .cv-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:linear-gradient(135deg, var(--acc), #4e77ff);color:white;border:none;box-shadow:var(--shadow);font-weight:600;transition:all .3s ease}
-    .cv-btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 12px 30px rgba(122,162,255,0.3);text-decoration:none}
-    footer > div{margin-top:16px;color:var(--muted);font-size:14px}
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <div class="avatar" aria-label="Profile photo placeholder"></div>
+  <div class="page">
+    <header>
       <div>
         <h1>Jingyu Wang</h1>
         <p class="subtitle">Platform & ML Engineer in Zurich · MSc Data Science, ETH Zurich</p>
-        <div class="chips">
-          <span class="chip">Platform Engineering</span>
-          <span class="chip">ML & AI Engineering</span>
-          <span class="chip">Data Science</span>
-          <span class="chip">Software Engineering</span>
-        </div>
-        <nav class="links" aria-label="Primary">
-          <a class="link" href="https://www.linkedin.com/in/jingyu-wang-8a3957225" target="_blank" rel="noreferrer">💼 LinkedIn</a>
-          <a class="link" href="https://github.com/ccetaw" target="_blank" rel="noreferrer">🐙 GitHub</a>
+      </div>
+      <div class="me">
+        <img src="./res/profile.JPG" alt="Portrait of Jingyu Wang">
+        <nav aria-label="Profiles">
+          <a href="https://www.linkedin.com/in/jingyu-wang-8a3957225" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/ccetaw" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
       </div>
     </header>
 
+    <ol class="story" aria-label="Three chapters">
+        <li><svg class="c" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg><strong>Physics</strong><span>2017 – 2021</span><span>Wuhan, Lyon</span></li>
+        <li><svg class="t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg><strong>Machine learning and graphics</strong><span>2021 – 2026</span><span>ETH Zurich, Ubisoft, JOSEPHA</span></li>
+        <li><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V100H0Z"/></svg><strong>Platform engineering</strong><span>2026 – today</span><span>BLP</span></li>
+    </ol>
+
     <section id="experience">
-      <h2 class="section-title">Experience</h2>
-      <div class="timeline">
-        <div class="item">
-          <div class="header">
-            <div class="where"><strong>Platform Engineer, BLP</strong><span class="meta">Jul 2026 – Present · Zurich</span></div>
-          </div>
-          <p class="meta" style="font-style:italic">The AI company that makes business processes autonomous. Working on its cloud infrastructure on GCP and AWS, written as typed code in TypeScript:</p>
+      <h2>Experience</h2>
+      <article class="row">
+        <div class="side"><img class="logo" src="./res/BLP_Logo.svg" alt="BLP"><p class="when"><svg class="mark s" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V100H0Z"/></svg>Jul 2026 – Present · Zurich</p></div>
+        <div class="text">
+          <h3>Platform Engineer, BLP</h3>
+          <p class="lead">The AI company that makes business processes autonomous. Working on its cloud infrastructure on GCP and AWS, written as typed code in TypeScript:</p>
           <ul>
             <li>Own the Temporal infrastructure, from the Temporal Cloud namespaces to the workers on Kubernetes. Introduced versioned workers, so that a long‑running workflow stays on the version it started with, and gave each version its own vertical autoscaling and disruption budget. Made workflow schedules stay in step with the current version, and built a command‑line tool that rotates the mTLS certificates and tests the new one against the live service before the switch.</li>
             <li>Migrated infrastructure modules from Terraform to Pulumi by importing the live resources into the new state instead of recreating them.</li>
@@ -143,16 +96,15 @@
             <li>Turned classes of infrastructure mistakes into compile errors with branded types (Effect), custom lint rules, and typed links between cloud identities and Kubernetes workloads.</li>
             <li>Improved the in‑house Pulumi CI: more robust state locks, drift shown in pull request reviews, and new plans only for the units that a change affects.</li>
           </ul>
+          <p class="tech">TypeScript, Go, Kubernetes, Temporal, Pulumi, Terraform, GCP, AWS, vLLM, Effect</p>
         </div>
-        <div class="item">
-          <div class="header">
-            <div class="logo" style="background-image:url('./res/JOSEPHA_Logo.png')" title="JOSEPHA"></div>
-            <div style="flex:1;display:grid;gap:8px">
-              <div class="where"><strong>Full‑stack Machine Learning Engineer — JOSEPHA</strong><span class="meta">Mar 2025 – Jun 2026 · Zurich</span></div>
-              <div class="where"><strong>Machine Learning Engineer Intern — JOSEPHA</strong><span class="meta">Oct 2024 – Mar 2025 · Zurich</span></div>
-            </div>
-          </div>
-          <p class="meta" style="font-style:italic">Pre‑seed startup building an AI‑powered shopping platform for price comparison and conversational shopping via chatbot. As a core full‑stack machine learning engineer, contributed across the stack:</p>
+      </article>
+      <article class="row">
+        <div class="side"><img class="logo" src="./res/JOSEPHA_Logo.png" alt="JOSEPHA"><p class="when"><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>Mar 2025 – Jun 2026 · Zurich</p><p class="when"><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>Oct 2024 – Mar 2025 · Zurich</p></div>
+        <div class="text">
+          <h3>Full‑stack Machine Learning Engineer, JOSEPHA</h3>
+          <h3>Machine Learning Engineer Intern, JOSEPHA</h3>
+          <p class="lead">Pre‑seed startup building an AI‑powered shopping platform for price comparison and conversational shopping via chatbot. As a core full‑stack machine learning engineer, contributed across the stack:</p>
           <ul>
             <li>Built production‑grade FastAPI backend with robustness, low latency, and high observability.</li>
             <li>Built a modern mobile app with React Native (Expo + CNG).</li>
@@ -162,14 +114,14 @@
             <li>Worked on prompt engineering, LLM fine‑tuning, and LLM safety evaluations.</li>
             <li>Fine‑tuned Qwen‑3 4B for a classification task; deployed on GKE with vLLM.</li>
           </ul>
-          <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">GCP</span><span class="tag">AWS</span><span class="tag">FastAPI</span><span class="tag">REST API</span><span class="tag">LangChain</span><span class="tag">MongoDB</span><span class="tag">Firebase</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">React Native</span><span class="tag">vLLM</span></div>
+          <p class="tech">Python, JavaScript, GCP, AWS, FastAPI, REST API, LangChain, MongoDB, Firebase, Docker, CI/CD, React Native, vLLM</p>
         </div>
-        <div class="item">
-          <div class="header">
-            <div class="logo" style="background-image:url('./res/Ubisoft_Logo.png')" title="Ubisoft"></div>
-            <div class="where"><strong>Research Scientist Intern — Ubisoft</strong><span class="meta">Feb 2024 – Jun 2024 · Shanghai</span></div>
-          </div>
-          <p class="meta" style="font-style:italic">Designed and implemented a GenAI‑powered tool that helps artists create textures for games. It was trained locally, deployed to Azure, integrated into internal tools, and used in production. The paper was published at SIGGRAPH Asia 2025.</p>
+      </article>
+      <article class="row">
+        <div class="side"><img class="logo" src="./res/Ubisoft_Logo.png" alt="Ubisoft"><p class="when"><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>Feb 2024 – Jun 2024 · Shanghai</p></div>
+        <div class="text">
+          <h3>Research Scientist Intern, Ubisoft</h3>
+          <p class="lead">Designed and implemented a GenAI‑powered tool that helps artists create textures for games. It was trained locally, deployed to Azure, integrated into internal tools, and used in production. The paper was published at SIGGRAPH Asia 2025.</p>
           <ul>
             <li>Collaborated with stakeholders (artists, art directors) to align on product goals.</li>
             <li>Developed a text‑to‑texture algorithm using diffusion models and image translation techniques.</li>
@@ -179,116 +131,76 @@
             <li>Deployed the model on Azure and integrated it into the internal production pipeline.</li>
             <li>Iterated with cross‑functional teams (managers, artists, developers) to refine the final model.</li>
           </ul>
-          <div class="tags"><span class="tag">PyTorch</span><span class="tag">CUDA</span><span class="tag">Stable Diffusion</span><span class="tag">Transformers</span><span class="tag">ComfyUI</span><span class="tag">Python</span><span class="tag">Git</span><span class="tag">Scrum</span><span class="tag">OpenGL</span><span class="tag">GLSL</span></div>
+          <p class="tech">PyTorch, CUDA, Stable Diffusion, Transformers, ComfyUI, Python, Git, Scrum, OpenGL, GLSL</p>
         </div>
-      </div>
-    </section>
-
-    <section id="education">
-      <h2 class="section-title">Education</h2>
-      <div class="grid cols-3">
-        <div class="card">
-          <div class="edu-header">
-            <div class="uni-logo" style="background-image:url('./res/ETH_Zurich_Logo.png')" title="ETH Zurich"></div>
-            <div class="edu-content">
-              <h3>ETH Zurich — MSc Data Science</h3>
-              <p class="meta">Sep 2021 – Dec 2025 · GPA 5.5/6 · Master Thesis: 5.75/6</p>
-            </div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="edu-header">
-            <div class="uni-logo" style="background-image:url('./res/UCBL_Logo.png')" title="UCBL Lyon 1"></div>
-            <div class="edu-content">
-              <h3>UCBL Lyon 1 — BSc Physics (Joint)</h3>
-              <p class="meta">Sep 2019 – Jun 2021 · Avg 18.1/20 · Rank 1/100 · Distinguished Graduate</p>
-            </div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="edu-header">
-            <div class="uni-logo" style="background-image:url('./res/Wuhan_University_Logo.png')" title="Wuhan University"></div>
-            <div class="edu-content">
-              <h3>Wuhan University — BSc Physics (Joint)</h3>
-              <p class="meta">Sep 2017 – Jun 2019 · GPA 3.97/4.00 · Rank 1/197 · National Scholarship</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="skills">
-      <h2 class="section-title">Skills</h2>
-      <div class="grid cols-3">
-        <div class="card">
-          <h3>Programming</h3>
-          <div class="tags">
-            <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Go</span><span class="tag">C++</span><span class="tag">CUDA</span><span class="tag">Shell</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">scikit-learn</span><span class="tag">LangChain</span><span class="tag">pandas</span><span class="tag">React Native</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Data & Infra</h3>
-          <div class="tags">
-            <span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">Apache Spark</span><span class="tag">PySpark</span><span class="tag">ElasticSearch</span><span class="tag">MongoDB</span><span class="tag">Firestore</span><span class="tag">GCP</span><span class="tag">AWS</span><span class="tag">Azure AI</span><span class="tag">Kubernetes</span><span class="tag">Pulumi</span><span class="tag">Terraform</span><span class="tag">Temporal</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Tooling & Methods</h3>
-          <div class="tags">
-            <span class="tag">Linux</span><span class="tag">GitHub Actions</span><span class="tag">OpenCV</span><span class="tag">huggingface</span><span class="tag">SD</span><span class="tag">vLLM</span><span class="tag">Scrum</span><span class="tag">Presentation</span><span class="tag">Documentation</span>
-          </div>
-        </div>
-      </div>
-      <div class="grid cols-2" style="margin-top:20px">
-        <div class="card">
-          <h3>Languages</h3>
-          <div class="tags">
-            <span class="tag">English (C1)</span><span class="tag">French (C1)</span><span class="tag">Chinese (native)</span><span class="tag">German (A2)</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Certificates</h3>
-          <div class="tags">
-            <span class="tag">Azure AI Engineer Associate</span><span class="tag">IBM Data Science Professional</span>
-          </div>
-        </div>
-      </div>
+      </article>
     </section>
 
     <section id="publications">
-      <h2 class="section-title">Publications</h2>
-      <div class="grid cols-2">
-        <article class="card">
-          <div class="thumb" style="background-image:url('./res/RISE-SDF.gif');"></div>
+      <h2>Publications</h2>
+      <article class="row">
+        <div class="side"><img class="fig" src="./res/RISE-SDF.gif" alt="RISE-SDF result animation"><p class="when"><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>3DV 2025</p></div>
+        <div class="text">
           <h3>RISE-SDF: a Relightable Information-Shared Signed Distance Field for Glossy Object Inverse Rendering</h3>
-          <p class="meta">3DV 2025</p>
           <p>Relightable Information‑Sharing SDF for glossy object inverse rendering; achieves SOTA in reconstruction, material estimation & relighting.</p>
-          <div class="tags"><span class="tag">3D Vision</span><span class="tag">NeRF/SDF</span></div>
-          <p><a href="https://dehezhang2.github.io/RISE-SDF/" target="_blank" rel="noreferrer">Project page</a> · <a href="https://github.com/dehezhang2/RISE-SDF" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://arxiv.org/abs/2409.20140" target="_blank" rel="noreferrer">arXiv</a></p>
-        </article>
-        <article class="card">
-          <div class="thumb" style="background-image:url('./res/CHORD.gif');"></div>          
+          <p class="tech">3D Vision, NeRF/SDF</p>
+          <p class="go"><a href="https://dehezhang2.github.io/RISE-SDF/" target="_blank" rel="noreferrer">Project page</a> · <a href="https://github.com/dehezhang2/RISE-SDF" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://arxiv.org/abs/2409.20140" target="_blank" rel="noreferrer">arXiv</a></p>
+        </div>
+      </article>
+      <article class="row">
+        <div class="side"><img class="fig" src="./res/CHORD.gif" alt="CHORD result animation"><p class="when"><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>SIGGRAPH Asia 2025</p></div>
+        <div class="text">
           <h3>CHORD: Chain of Rendering Decomposition for PBR Material Estimation from Generated Texture Images</h3>
-          <p class="meta">SIGGRAPH Asia 2025</p>
           <p>Production‑oriented pipeline for generating consistent material maps from prompts; integrated and evaluated with artists and art directors.</p>
-          <div class="tags"><span class="tag">Graphics</span><span class="tag">Diffusion</span></div>
-          <p><a href="https://ubisoft-laforge.github.io/world/chord/" target="_blank" rel="noreferrer">Project page</a> · <a href="https://github.com/ccetaw/ubisoft-laforge-chord" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://arxiv.org/abs/2509.09952" target="_blank" rel="noreferrer">arXiv</a></p>
-        </article>
-      </div>
+          <p class="tech">Graphics, Diffusion</p>
+          <p class="go"><a href="https://ubisoft-laforge.github.io/world/chord/" target="_blank" rel="noreferrer">Project page</a> · <a href="https://github.com/ccetaw/ubisoft-laforge-chord" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://arxiv.org/abs/2509.09952" target="_blank" rel="noreferrer">arXiv</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <article class="row">
+        <div class="side"><img class="logo" src="./res/ETH_Zurich_Logo.png" alt="ETH Zurich"><p class="when"><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>Sep 2021 – Dec 2025</p></div>
+        <div class="text">
+          <h3>MSc Data Science, ETH Zurich</h3>
+          <p class="lead">GPA 5.5/6 · Master Thesis: 5.75/6</p>
+        </div>
+      </article>
+      <article class="row">
+        <div class="side"><img class="logo" src="./res/UCBL_Logo.png" alt="UCBL Lyon 1"><p class="when"><svg class="mark c" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>Sep 2019 – Jun 2021</p></div>
+        <div class="text">
+          <h3>BSc Physics (Joint), UCBL Lyon 1</h3>
+          <p class="lead">Avg 18.1/20 · Rank 1/100 · Distinguished Graduate</p>
+        </div>
+      </article>
+      <article class="row">
+        <div class="side"><img class="logo" src="./res/Wuhan_University_Logo.png" alt="Wuhan University"><p class="when"><svg class="mark c" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>Sep 2017 – Jun 2019</p></div>
+        <div class="text">
+          <h3>BSc Physics (Joint), Wuhan University</h3>
+          <p class="lead">GPA 3.97/4.00 · Rank 1/197 · National Scholarship</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Programming</dt><dd>Python, TypeScript, JavaScript, Go, C++, CUDA, Shell, PyTorch, TensorFlow, scikit-learn, LangChain, pandas, React Native</dd>
+        <dt>Data & Infra</dt><dd>PostgreSQL, SQLAlchemy, Apache Spark, PySpark, ElasticSearch, MongoDB, Firestore, GCP, AWS, Azure AI, Kubernetes, Pulumi, Terraform, Temporal, Docker, CI/CD</dd>
+        <dt>Tooling & Methods</dt><dd>Linux, GitHub Actions, OpenCV, huggingface, SD, vLLM, Scrum, Presentation, Documentation</dd>
+        <dt>Languages</dt><dd>English (C1), French (C1), Chinese (native), German (A2)</dd>
+        <dt>Certificates</dt><dd>Azure AI Engineer Associate, IBM Data Science Professional</dd>
+      </dl>
     </section>
 
     <section id="contact">
-      <h2 class="section-title">Contact</h2>
-      <div class="card">
-        <p>Email: <a href="#" id="email-link">Click to reveal email</a></p>
-        <p>Location: Zurich, Switzerland · Permit C (eligible for employment)</p>
-      </div>
+      <h2>Contact</h2>
+      <p>Email: <a href="#" id="email-link">Click to reveal email</a></p>
+      <p>Location: Zurich, Switzerland · Permit C (eligible for employment)</p>
     </section>
 
-    <footer>
-      <div style="margin-top:14px">© <span id="year"></span> Jingyu Wang. Built for GitHub Pages.</div>
-    </footer>
+    <footer>© <span id="year"></span> Jingyu Wang</footer>
   </div>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
