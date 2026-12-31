@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jingyu Wang — ML Engineer & Data Scientist</title>
-  <meta name="description" content="Jingyu Wang — ML Engineer & Data Scientist. Portfolio, projects, publications, experience, and contact." />
+  <title>Jingyu Wang · Platform & ML Engineer</title>
+  <meta name="description" content="Jingyu Wang, Platform & ML Engineer in Zurich. Experience, education, skills, publications, and contact." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -114,8 +114,9 @@
       <div class="avatar" aria-label="Profile photo placeholder"></div>
       <div>
         <h1>Jingyu Wang</h1>
-        <p class="subtitle">MSc Data Science @ ETH · ML Engineer @ JOSEPHA (Zürich)</p>
+        <p class="subtitle">Platform & ML Engineer in Zurich · MSc Data Science, ETH Zurich</p>
         <div class="chips">
+          <span class="chip">Platform Engineering</span>
           <span class="chip">ML & AI Engineering</span>
           <span class="chip">Data Science</span>
           <span class="chip">Software Engineering</span>
@@ -131,6 +132,20 @@
     <section id="experience">
       <h2 class="section-title">Experience</h2>
       <div class="timeline">
+        <div class="item">
+          <div class="header">
+            <div class="where"><strong>Platform Engineer, AI document‑processing company</strong><span class="meta">Jul 2026 – Present · Zurich</span></div>
+          </div>
+          <p class="meta" style="font-style:italic">Cloud infrastructure on GCP and AWS for a document‑processing product, written as typed code in TypeScript:</p>
+          <ul>
+            <li>Moved long‑running Temporal workflows on Kubernetes to versioned workers, so that a running workflow stays on the version it started with. Each worker version has its own vertical autoscaling and disruption budget.</li>
+            <li>Migrated infrastructure modules from Terraform to Pulumi by importing the live resources into the new state instead of recreating them.</li>
+            <li>Extended the self‑hosted LLM serving platform (vLLM on AWS GPU machines): moved it to Pulumi, added authenticated HTTPS endpoints, connected the application services, and set up benchmarks of open‑weight models.</li>
+            <li>Turned classes of infrastructure mistakes into compile errors with branded types (Effect), custom lint rules, and typed links between cloud identities and Kubernetes workloads.</li>
+            <li>Improved the in‑house Pulumi CI: more robust state locks, drift shown in pull request reviews, and new plans only for the units that a change affects.</li>
+            <li>Built a command‑line tool that rotates mTLS certificates and tests the new certificate against the live service before the switch.</li>
+          </ul>
+        </div>
         <div class="item">
           <div class="header">
             <div class="logo" style="background-image:url('./res/JOSEPHA_Logo.png')" title="JOSEPHA"></div>
@@ -209,13 +224,13 @@
         <div class="card">
           <h3>Programming</h3>
           <div class="tags">
-            <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">C++</span><span class="tag">CUDA</span><span class="tag">Shell</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">scikit-learn</span><span class="tag">LangChain</span><span class="tag">pandas</span><span class="tag">React Native</span>
+            <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Go</span><span class="tag">C++</span><span class="tag">CUDA</span><span class="tag">Shell</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">scikit-learn</span><span class="tag">LangChain</span><span class="tag">pandas</span><span class="tag">React Native</span>
           </div>
         </div>
         <div class="card">
           <h3>Data & Infra</h3>
           <div class="tags">
-            <span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">Apache Spark</span><span class="tag">PySpark</span><span class="tag">ElasticSearch</span><span class="tag">MongoDB</span><span class="tag">Firestore</span><span class="tag">GCP</span><span class="tag">AWS</span><span class="tag">Azure AI</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
+            <span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">Apache Spark</span><span class="tag">PySpark</span><span class="tag">ElasticSearch</span><span class="tag">MongoDB</span><span class="tag">Firestore</span><span class="tag">GCP</span><span class="tag">AWS</span><span class="tag">Azure AI</span><span class="tag">Kubernetes</span><span class="tag">Pulumi</span><span class="tag">Terraform</span><span class="tag">Temporal</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
           </div>
         </div>
         <div class="card">
