@@ -9,9 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:light;--ink:#111;--soft:#5e5e5e;--now:#1f3dff;--gap:32px}
+    :root{color-scheme:light dark;--bg:#fff;--ink:#111;--soft:#5e5e5e;--now:#1f3dff;--gap:32px}
+    @media(prefers-color-scheme:dark){
+      :root{--bg:#111;--ink:#f2f2f2;--soft:#a8a8a8;--now:#7088ff}
+      .mono{filter:invert(1)}
+      .tile{background:#fff;padding:4px}
+    }
     *{box-sizing:border-box;min-width:0}
-    body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+    body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
     h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
     a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
     a:hover{color:var(--now)}
@@ -25,9 +30,8 @@
     .me img{width:104px;height:104px;object-fit:cover;display:block}
     .me nav{display:grid;gap:2px;line-height:1.3}
     .story{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(28px,4vw,44px)}
-    .story svg{display:block;width:100%}
-    .story strong{display:block;font-weight:500;font-size:clamp(16px,2vw,22px);line-height:1.2;margin:18px 12px 4px 0}
-    .story span{display:block;color:var(--soft);padding-right:12px;line-height:1.35}
+    .story strong{display:flex;align-items:baseline;gap:10px;font-weight:500;font-size:clamp(16px,2vw,22px);line-height:1.2;margin:0 12px 4px 0}
+    .story span{display:block;color:var(--soft);padding:0 12px 0 22px;line-height:1.35}
     svg{fill:var(--ink)}
     .s{fill:var(--now)}
     section{margin-top:clamp(64px,8vw,104px);border-top:2px solid var(--ink);padding-top:14px}
@@ -77,15 +81,15 @@
     </header>
 
     <ol class="story" aria-label="Three chapters">
-        <li><svg class="c" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg><strong>Physics</strong><span>2017 – 2021</span><span>Wuhan, Lyon</span></li>
-        <li><svg class="t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg><strong>Machine learning and graphics</strong><span>2021 – 2026</span><span>ETH Zurich, Ubisoft, JOSEPHA</span></li>
-        <li><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V100H0Z"/></svg><strong>Platform engineering</strong><span>2026 – today</span><span>BLP</span></li>
+        <li><strong><svg class="mark c" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>Physics</strong><span>2017 – 2021</span><span>Wuhan, Lyon</span></li>
+        <li><strong><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>Machine learning and graphics</strong><span>2021 – 2026</span><span>ETH Zurich, Ubisoft, JOSEPHA</span></li>
+        <li><strong><svg class="mark s" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V100H0Z"/></svg>Platform engineering</strong><span>2026 – today</span><span>BLP</span></li>
     </ol>
 
     <section id="experience">
       <h2>Experience</h2>
       <article class="row">
-        <div class="side"><img class="logo" src="./res/BLP_Logo.svg" alt="BLP"><p class="when"><svg class="mark s" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V100H0Z"/></svg>Jul 2026 – Present · Zurich</p></div>
+        <div class="side"><picture><source srcset="./res/BLP_Logo_Dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="./res/BLP_Logo.svg" alt="BLP"></picture><p class="when"><svg class="mark s" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V100H0Z"/></svg>Jul 2026 – Present · Zurich</p></div>
         <div class="text">
           <h3>Platform Engineer, BLP</h3>
           <p class="lead">The AI company that makes business processes autonomous. Working on its cloud infrastructure on GCP and AWS, written as typed code in TypeScript:</p>
@@ -118,7 +122,7 @@
         </div>
       </article>
       <article class="row">
-        <div class="side"><img class="logo" src="./res/Ubisoft_Logo.png" alt="Ubisoft"><p class="when"><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>Feb 2024 – Jun 2024 · Shanghai</p></div>
+        <div class="side"><img class="logo mono" src="./res/Ubisoft_Logo.png" alt="Ubisoft"><p class="when"><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>Feb 2024 – Jun 2024 · Shanghai</p></div>
         <div class="text">
           <h3>Research Scientist Intern, Ubisoft</h3>
           <p class="lead">Designed and implemented a GenAI‑powered tool that helps artists create textures for games. It was trained locally, deployed to Azure, integrated into internal tools, and used in production. The paper was published at SIGGRAPH Asia 2025.</p>
@@ -161,14 +165,14 @@
     <section id="education">
       <h2>Education</h2>
       <article class="row">
-        <div class="side"><img class="logo" src="./res/ETH_Zurich_Logo.png" alt="ETH Zurich"><p class="when"><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>Sep 2021 – Dec 2025</p></div>
+        <div class="side"><img class="logo mono" src="./res/ETH_Zurich_Logo.png" alt="ETH Zurich"><p class="when"><svg class="mark t" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 100 100H0Z"/></svg>Sep 2021 – Dec 2025</p></div>
         <div class="text">
           <h3>MSc Data Science, ETH Zurich</h3>
           <p class="lead">GPA 5.5/6 · Master Thesis: 5.75/6</p>
         </div>
       </article>
       <article class="row">
-        <div class="side"><img class="logo" src="./res/UCBL_Logo.png" alt="UCBL Lyon 1"><p class="when"><svg class="mark c" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>Sep 2019 – Jun 2021</p></div>
+        <div class="side"><img class="logo tile" src="./res/UCBL_Logo.png" alt="UCBL Lyon 1"><p class="when"><svg class="mark c" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>Sep 2019 – Jun 2021</p></div>
         <div class="text">
           <h3>BSc Physics (Joint), UCBL Lyon 1</h3>
           <p class="lead">Avg 18.1/20 · Rank 1/100 · Distinguished Graduate</p>
